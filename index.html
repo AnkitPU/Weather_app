@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A minimal, elegant weather app — search any city and get real-time weather conditions." />
+  <title>Weather — Minimal Forecast</title>
+
+  <!-- Google Fonts — Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== MAIN CONTAINER ===================== -->
+  <main class="app" id="app">
+
+    <!-- Branding -->
+    <header class="brand">
+      <span class="brand-icon">◉</span>
+      <span class="brand-text">Weather</span>
+    </header>
+
+    <!-- Date & Time -->
+    <p class="datetime" id="datetime"></p>
+
+    <!-- Search Bar -->
+    <div class="search-box" id="searchBox">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Search city…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loader hidden" id="loader">
+      <div class="spinner"></div>
+      <p>Fetching weather…</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error hidden" id="error">
+      <p id="errorMsg">City not found. Try again.</p>
+    </div>
+
+    <!-- ===================== WEATHER CARD ===================== -->
+    <section class="weather-card hidden" id="weatherCard">
+
+      <!-- City & Condition -->
+      <div class="weather-header">
+        <h1 class="city-name" id="cityName">—</h1>
+        <p class="condition" id="condition">—</p>
+      </div>
+
+      <!-- Icon & Temperature -->
+      <div class="weather-hero">
+        <img class="weather-icon" id="weatherIcon" src="" alt="weather icon" />
+        <div class="temp-group">
+          <span class="temp-value" id="tempValue">—</span>
+          <button class="unit-toggle" id="unitToggle" title="Toggle °C / °F">°C</button>
+        </div>
+      </div>
+
+      <!-- Detail Grid -->
+      <div class="details">
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Wind</span>
+          <span class="detail-value" id="wind">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Feels like</span>
+          <span class="detail-value" id="feelsLike">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Pressure</span>
+          <span class="detail-value" id="pressure">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
